@@ -33,3 +33,46 @@ pub fn part2(input: &HashMap<u32, usize>) -> u32 {
         .take(3)
         .product()
 }
+
+#[cfg(test)]
+mod tests {
+    use indoc::indoc;
+
+    use super::*;
+
+    const TEST_INPUT: &str = indoc! {"
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
+    "};
+
+    #[test]
+    fn test_part1() {
+        let input = input_freq(TEST_INPUT);
+        assert_eq!(part1(&input), 186276);
+    }
+
+    #[test]
+    fn test_part2() {
+        let input = input_freq(TEST_INPUT);
+        assert_eq!(part2(&input), 193050);
+    }
+}
